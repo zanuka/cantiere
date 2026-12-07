@@ -1,5 +1,7 @@
 # Cantiere
 
+![Cantiere](./images/cantiere-hero.jpg)
+
 **The shipyard where your agent crews work.**
 
 A local-first, CLI-first orchestrator for running coding agents in parallel: first several, then 10+, then 30 to 100+, each in its own isolated workspace, all supervised from the terminal.
