@@ -1,6 +1,6 @@
 # Events and the durable store
 
-This is the stable contract for Cantiere's on-disk run state ([ADR 0002](adr/0002-durable-state-format.md)). It is run state, not project knowledge: decisions and memory belong in [Nocciolo](https://github.com/zanuka/nocciolo) (see [boundaries](boundaries.md)).
+This is the stable contract for Cantiere's on-disk run state ([ADR 0002](adr/0002-durable-state-format.md)). It is run state, not project knowledge: decisions and memory belong in [Orto](https://github.com/zanuka/orto) (see [boundaries](boundaries.md)).
 
 Formats are JSON and JSONL, language-neutral. The JSON Schemas are the contract, not the TypeScript types:
 

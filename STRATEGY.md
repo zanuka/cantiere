@@ -98,7 +98,7 @@ Scaling pressure is answered with measurement: a cache, an index, or a superviso
 Maglio defines work plans, stages, and stop conditions; Cantiere runs the tasks a plan produces and reports their outcomes back.
 Strumentario is the shared tool server and change journal; Cantiere decides only how agents reach it and passes configuration, never reimplementing its behavior.
 Agents share one Strumentario server by default and are attributed through its journal; a task whose deliverable is content that must pass the landing gate gets a per-task stdio server on a worktree-local data directory, so that content is reviewed and landed like code.
-Nocciolo holds project memory; Cantiere records task state only and never becomes the place where project decisions live.
+Orto holds project memory; Cantiere records task state only and never becomes the place where project decisions live.
 Riparo scans are ordinary tasks Cantiere can schedule, with the same isolation, gates, and evidence as any other task.
 Integration runs through files, CLIs, and adapters, so each sibling changes on its own schedule without a shared runtime dependency.
 

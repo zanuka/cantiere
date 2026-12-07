@@ -10,7 +10,7 @@ Cantiere is a local-first, CLI-first **runtime** for running coding agents in pa
 
 Cantiere is the runtime. It is **not**:
 
-- a memory system (that is Nocciolo),
+- a memory system (that is Orto),
 - a tool server (that is Strumentario),
 - a factory scaffolder (that is Maglio),
 - a dependency repair tool (that is Riparo; its scans are just tasks Cantiere can schedule).
@@ -21,7 +21,7 @@ Do not absorb those concerns into this repo. Keep the seams explicit and integra
 
 | Layer         | Project                                                | Role                                                       |
 | ------------- | ------------------------------------------------------ | ---------------------------------------------------------- |
-| Knowledge     | [Nocciolo](https://github.com/zanuka/nocciolo)         | durable project memory and decisions                       |
+| Knowledge     | [Orto](https://github.com/zanuka/orto)                 | durable project memory and decisions                       |
 | Instruments   | [Strumentario](https://github.com/zanuka/strumentario) | concurrency-safe MCP tools many agents call at once        |
 | Production    | [Maglio](https://github.com/zanuka/maglio)             | declarative factory blueprints, stages and stop conditions |
 | Maintenance   | [Riparo](https://github.com/zanuka/riparo)             | dependency advisories, minimal patches, verified PRs       |

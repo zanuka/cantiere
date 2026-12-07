@@ -52,7 +52,7 @@ Cantiere runs agents; it does not replace them. Claude Code, Codex, Cursor, and 
 - **Accidents.** In the lifecycle state machine that exists today, only `landed` and `abandoned` tasks permit worktree removal, and landing or abandoning needs approval. Irreversible steps stay behind a gate.
 - **IDE gravity and lock-in.** A local CLI, any vendor's agents, your own machine and credentials.
 
-**What a day looks like** (commands are the [sketch](#sketch-of-the-cli), not yet implemented): `dispatch` a few tasks, watch `crew`, `steer` a stuck one, `land` an approved one, `cleanup` after. Later, Maglio factories can queue tasks headless, calling Strumentario tools and reading Nocciolo memory; see [docs/boundaries.md](docs/boundaries.md).
+**What a day looks like** (commands are the [sketch](#sketch-of-the-cli), not yet implemented): `dispatch` a few tasks, watch `crew`, `steer` a stuck one, `land` an approved one, `cleanup` after. Later, Maglio factories can queue tasks headless, calling Strumentario tools and reading Orto memory; see [docs/boundaries.md](docs/boundaries.md).
 
 ### Who decides
 
@@ -99,7 +99,7 @@ Cantiere is one part of a set of local-first tools for AI-first engineering:
 
 | Layer | Project | Role |
 |-------|---------|------|
-| Knowledge | [Nocciolo](https://github.com/zanuka/nocciolo) | The kernel: durable project memory and decisions |
+| Knowledge | [Orto](https://github.com/zanuka/orto) | The kernel: durable project memory and decisions |
 | Instruments | [Strumentario](https://github.com/zanuka/strumentario) | The tool tray: concurrency-safe MCP tools many agents call at once, with evals and a change journal |
 | Production | [Maglio](https://github.com/zanuka/maglio) | The forge hammer: declarative factory blueprints, stages, and stop conditions |
 | Maintenance | [Riparo](https://github.com/zanuka/riparo) | The repair shop: dependency advisories, minimal patches, verified PRs |
@@ -109,7 +109,7 @@ How they fit together:
 
 - **Maglio defines the work, Cantiere runs it.** A Maglio blueprint describes stages, profiles, and stop conditions; Cantiere executes those stages across many agents in parallel.
 - **Strumentario is what the crews call.** Agents reach shared content and tools through Strumentario's MCP server and CLI. Its change journal tells Cantiere which agent changed what.
-- **Nocciolo is what the crews remember.** Agents start with durable project knowledge instead of re-deriving it every session.
+- **Orto is what the crews remember.** Agents start with durable project knowledge instead of re-deriving it every session.
 - **Riparo is a job Cantiere can schedule.** Dependency scans and patches become ordinary tasks in the queue.
 
 Each project keeps its own boundary. Maglio is not a multi-agent runtime and Strumentario is not an agent runtime; Cantiere is the runtime, and it does not try to be a memory system, a tool server, or a factory scaffolder.
