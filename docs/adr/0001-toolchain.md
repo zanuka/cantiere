@@ -4,7 +4,7 @@ Status: Accepted
 
 ## Context
 
-Cantiere must stay "boring at any scale": Squad (several agents), Crew (10+), Fleet (30 to 100+). The language and tooling are costly to change once the core exists. The rest of the family (Nocciolo, Strumentario, Maglio, Riparo) already uses TypeScript, so shared conventions and adapters are cheap.
+Cantiere must stay "boring at any scale": Squad (several agents), Crew (10+), Fleet (30 to 100+). The language and tooling are costly to change once the core exists. The rest of the family (Orto, Strumentario, Maglio, Riparo) already uses TypeScript, so shared conventions and adapters are cheap.
 
 ## Options considered
 
