@@ -25,18 +25,19 @@ Engineers who try to scale past a handful of agents hit the same walls:
 
 Cantiere is a **shipyard**: one site, many crews, one foreman.
 
-It is a CLI that dispatches work to coding agents, gives every agent its own isolated workspace, supervises them from durable state, and brings finished work back through explicit gates. It is built to stay boring at any scale, from 3 agents to 100+.
+It is a CLI that dispatches work to coding agents, gives every agent its own isolated workspace, supervises them from durable state, and brings finished work back through explicit gates. It is built to stay boring at any scale, from 3 agents to 100+. The durable invariants live in [STRATEGY.md](STRATEGY.md).
 
 - **CLI-first.** Everything is a command, a file, or a log line. No IDE required, and no hosted control plane.
 - **Isolation by default.** Every task gets its own git worktree and branch. The primary checkout is never touched by an agent.
 - **Durable state.** Tasks, assignments, and status live on disk. A restart is a non-event: Cantiere reconciles from its records, not from anyone's memory.
+- **Deterministic control loop.** A person, a script, or a Maglio plan decides what runs; Cantiere enforces the rules. No model sits inside the runtime.
 - **Supervision, not babysitting.** Agents report sparse, structured events (working, blocked, needs a decision, done). Cantiere surfaces only what needs a human.
-- **Harness-agnostic.** Claude Code, Codex, and other terminal agents plug in through small adapters. Cantiere never assumes one vendor.
+- **Harness-agnostic.** Claude Code, Codex, Cursor, and other terminal agents plug in through small adapters. Mix workflows freely; Cantiere never assumes one vendor.
 - **Explicit gates.** Merging, destructive actions, and anything irreversible stay behind human approval unless a project opts in.
 
 ## Why Cantiere instead of just an agent
 
-Cantiere runs agents; it does not replace them. Claude Code, Codex and other terminal agents plug in through [adapters](docs/adapters.md), and the agent still does the coding. The real comparison is opening agent sessions by hand versus letting Cantiere dispatch and supervise them.
+Cantiere runs agents; it does not replace them. Claude Code, Codex, Cursor, and other terminal agents plug in through [adapters](docs/adapters.md), and the agent still does the coding. The real comparison is opening agent sessions by hand versus letting Cantiere dispatch and supervise them.
 
 **When plain agent use is enough.** With one or two agents and a human watching the chat, use the agent directly. Cantiere adds nothing there.
 
@@ -51,11 +52,9 @@ Cantiere runs agents; it does not replace them. Claude Code, Codex and other ter
 
 **What a day looks like** (commands are the [sketch](#sketch-of-the-cli), not yet implemented): `dispatch` a few tasks, watch `crew`, `steer` a stuck one, `land` an approved one, `cleanup` after. Later, Maglio factories can queue tasks headless, calling Strumentario tools and reading Nocciolo memory; see [docs/boundaries.md](docs/boundaries.md).
 
-### Relationship to Firstmate
+### Who decides
 
-Firstmate is prior art and the first dogfood consumer of Cantiere's ideas, not a dependency. Cantiere shares its mechanics: isolated worktrees, durable records, sparse statuses, refusing to discard unlanded work, approval gates and vendor-neutral agents.
-
-The difference is who decides. Firstmate is an AI supervisor driven by instructions: it turns requests into briefs, makes judgment calls and reports in plain language. Cantiere is a deterministic CLI with no model in its control loop. A person, a script or a Maglio factory is the foreman, and Cantiere enforces the rules. Cantiere does not promise any Firstmate integration.
+Cantiere is a deterministic CLI with no model in its control loop. A person, a script, or a Maglio factory is the foreman; Cantiere enforces isolation, durable records, gates, and evidence. Agents do the work inside their worktrees, and developers choose which harness and workflow each task uses. An LLM that plans or triages work belongs above Cantiere as a caller of its CLI, never inside it.
 
 ## How Cantiere Scales
 
@@ -117,10 +116,12 @@ Each project keeps its own boundary. Maglio is not a multi-agent runtime and Str
 
 - **Local control.** Runs on your machines with your agents and your credentials. Nothing requires a hosted service.
 - **Never lose work.** Cleanup refuses to remove anything that has not landed. Isolation and durable records come before speed.
+- **Deterministic foreman.** No model in the control loop; a person, a script, or Maglio decides, and Cantiere enforces the rules.
 - **Humans decide, agents execute.** Agents never talk to each other's humans directly; decisions route through one supervisor and reach a person only when they need one.
 - **Quiet by default.** Routine progress stays in the logs. The human sees outcomes, blockers, and decisions.
 - **Evidence over trust.** Every landed change has a record of which agent did it, against which task, and how it was verified.
 - **Scale by stages.** Make several agents reliable before claiming 10, and 10 before claiming 100.
+- **Full invariants.** See [STRATEGY.md](STRATEGY.md).
 
 ## Status
 
